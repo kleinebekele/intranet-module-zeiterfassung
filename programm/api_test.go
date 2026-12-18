@@ -70,6 +70,16 @@ func TestFeierabendGrund(t *testing.T) {
 	if feierabendGrund(s, 480, time.Now()) == "" {
 		t.Fatal("Soll erreicht, aber kein Hinweis")
 	}
+	// Woche fehlen 20 Min.: erst melden, wenn auch die da sind; bei 30 Min. wie bisher beim Tagessoll.
+	s.WocheSaldo = -20
+	if feierabendGrund(s, 490, time.Now()) != "" || feierabendGrund(s, 500, time.Now()) == "" {
+		t.Fatal("20 Min. Wochenrückstand: erst ab 500 Min. melden")
+	}
+	s.WocheSaldo = -30
+	if feierabendGrund(s, 480, time.Now()) == "" {
+		t.Fatal("30 Min. Wochenrückstand: schon beim Tagessoll melden")
+	}
+	s.WocheSaldo = 0
 	s.Schicht = &Zeitraum{Von: "00:00", Bis: "23:59"}
 	if feierabendGrund(s, 600, time.Now()) != "" {
 		t.Fatal("Schicht läuft noch – kein Feierabend")

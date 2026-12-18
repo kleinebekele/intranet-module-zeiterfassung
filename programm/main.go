@@ -444,6 +444,14 @@ func feierabendGrund(s *Status, heuteMin int, jetzt time.Time) string {
 		return ""
 	}
 	if s.SollHeute > 0 && heuteMin >= tagesZiel(s) {
+		// Fehlen der Woche weniger als 30 Min. über das Tagessoll hinaus: erst melden, wenn
+		// auch das Wochensoll voll ist – die paar Minuten macht man lieber gleich mit.
+		if woche := s.SollHeute - s.WocheSaldo; s.WocheSaldo < 0 && woche-s.SollHeute < 30 {
+			if heuteMin < woche {
+				return ""
+			}
+			return "Dein Tagessoll von " + dauer(s.SollHeute) + " Std. und dein Wochensoll sind erreicht."
+		}
 		if s.WocheSaldo > 0 && heuteMin < s.SollHeute {
 			return "Mit deinem Vorsprung von " + dauer(s.WocheSaldo) + " Std. aus dieser Woche ist dein Tagessoll erreicht."
 		}
