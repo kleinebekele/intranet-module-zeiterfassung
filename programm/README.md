@@ -32,7 +32,7 @@ sonst Tagessoll, sonst Ende der Kernzeit) und die Höchstarbeitszeit – gebucht
   noch Zeit, steht darunter „Wochensoll ab …“ – nicht, wenn man dafür über 10 Std. am Tag käme.
 - **Feierabend-Erinnerung:** zeigt „Tagessoll: noch … → ab …“ (ohne Vorsprung gerechnet) und „Woche bis heute:
   noch … → ab …“ bzw. den Vorsprung. „Später …“ fragt, wann sie sich wieder meldet: wenn das Wochensoll voll ist
-  oder bei insgesamt 8:30/9/9:30/10 Std. heute, jeweils mit Uhrzeit (Abbrechen = in 30 Min.).
+  oder bei insgesamt 8:30/9/9:30/10 Std. heute, jeweils mit Uhrzeit (Abbrechen = zurück zur Frage).
   Fehlen der Woche weniger als 30 Min. über das Tagessoll hinaus, meldet sie sich erst mit vollem Wochensoll.
 - **Aufwachen aus dem Ruhezustand:** Sieht die Sperrprüfung den Sperrbildschirm vor dem Minutentakt, beginnt die
   Abwesenheit trotzdem beim letzten Lebenszeichen – sonst blieb morgens die Startfrage aus (bis 1.16).

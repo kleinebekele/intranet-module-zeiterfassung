@@ -37,9 +37,8 @@ func TestSollStand(t *testing.T) {
 	for _, x := range w {
 		texte = append(texte, x.text)
 	}
-	if strings.Join(texte, "|") != "Erneut melden, wenn das Wochensoll voll ist (ab 17:45 Uhr)|"+
-		"Erneut melden bei insgesamt 8:30 Std. heute (ab 16:30 Uhr)|Erneut melden bei insgesamt 9 Std. heute (ab 17:00 Uhr)|"+
-		"Erneut melden bei insgesamt 9:30 Std. heute (ab 17:45 Uhr)|Erneut melden bei insgesamt 10 Std. heute (ab 18:15 Uhr)" {
+	if strings.Join(texte, "|") != "Wochensoll voll (17:45 Uhr)|Insgesamt 8:30 Std. heute (16:30 Uhr)|Insgesamt 9 Std. heute (17:00 Uhr)|"+
+		"Insgesamt 9:30 Std. heute (17:45 Uhr)|Insgesamt 10 Std. heute (18:15 Uhr)" {
 		t.Errorf("Auswahl:\n%s", strings.Join(texte, "\n"))
 	}
 	t.Log("\n" + feierabendText(480, "Dein Tagessoll von 8:00 Std. ist erreicht.", zeilen))

@@ -85,14 +85,19 @@ func feierabendText(heuteMin int, grund string, stand []string) string {
 
 func (a *App) feierabendFolge(text string, ziele []sollZiel) {
 	a.folge(false, func() {
-		switch a.frage(text, "Gehen", "Später …", "") {
-		case antwortWeg:
-			return // geschlossen: kommt beim nächsten Takt wieder
-		case antwortJa:
-			a.stempeln("gehen")
-			return
+		// „Abbrechen" in der Zeitauswahl führt zurück zu dieser Frage.
+		for {
+			switch a.frage(text, "Gehen", "Später …", "") {
+			case antwortWeg:
+				return // geschlossen: kommt beim nächsten Takt wieder
+			case antwortJa:
+				a.stempeln("gehen")
+				return
+			}
+			if a.feierabendSpaeter(ziele) {
+				return
+			}
 		}
-		a.feierabendSpaeter(ziele)
 	})
 }
 
@@ -111,19 +116,20 @@ func (a *App) feierabendWahlen(s *Status, jetzt time.Time, ziele []sollZiel) []s
 	var wahlen []spaeterWahl
 	for _, z := range ziele {
 		if z.name == "Wochensoll voll" && z.um.After(jetzt) {
-			wahlen = append(wahlen, spaeterWahl{"Erneut melden, wenn das Wochensoll voll ist (ab " + z.um.Format("15:04") + " Uhr)", z.um})
+			wahlen = append(wahlen, spaeterWahl{"Wochensoll voll (" + z.um.Format("15:04") + " Uhr)", z.um})
 		}
 	}
 	for _, m := range feierabendGesamt {
 		if um, ok := a.zielZeit(s, jetzt, m); ok {
-			wahlen = append(wahlen, spaeterWahl{"Erneut melden bei insgesamt " + strings.TrimSuffix(dauer(m), ":00") + " Std. heute (ab " + um.Format("15:04") + " Uhr)", um})
+			wahlen = append(wahlen, spaeterWahl{"Insgesamt " + strings.TrimSuffix(dauer(m), ":00") + " Std. heute (" + um.Format("15:04") + " Uhr)", um})
 		}
 	}
 	return wahlen
 }
 
-// „Später …": Zeitpunkt wählen. Abbrechen bzw. nichts mehr zur Auswahl = in 30 Min. erneut.
-func (a *App) feierabendSpaeter(ziele []sollZiel) {
+// „Später …": Zeitpunkt wählen; nichts mehr zur Auswahl = in 30 Min. erneut.
+// false = „Abbrechen" (zurück zur Feierabend-Frage).
+func (a *App) feierabendSpaeter(ziele []sollZiel) bool {
 	jetzt := time.Now()
 	ruhe := 30 * time.Minute
 	if s := a.aktuell(); s != nil {
@@ -135,10 +141,13 @@ func (a *App) feierabendSpaeter(ziele []sollZiel) {
 			wahl, err := zenity.List("Wann soll ich mich wieder melden?", texte, zenity.Title(titel), fensterSymbol(), a.kontext(),
 				zenity.DefaultItems(texte[0]), zenity.OKLabel("Übernehmen"), zenity.CancelLabel("Abbrechen"))
 			if a.abgebrochen() {
-				return
+				return true
+			}
+			if err != nil {
+				return false
 			}
 			for _, w := range wahlen {
-				if err == nil && w.text == wahl {
+				if w.text == wahl {
 					ruhe = w.um.Sub(jetzt)
 				}
 			}
@@ -146,4 +155,5 @@ func (a *App) feierabendSpaeter(ziele []sollZiel) {
 	}
 	a.ruhe("feierabend", ruhe)
 	protokoll(fmt.Sprintf("Erinnerung feierabend in %d Min.", int(math.Ceil(ruhe.Minutes()))))
+	return true
 }
