@@ -38,7 +38,7 @@ func (a *App) teamsNachfragen(wechsel string) {
 			a.stempeln("gehen")
 		}
 	case "online":
-		if a.frage("Dein Teams ist wieder online.\n\nArbeitszeit starten (Kommen buchen)?", "Ja, Kommen", "Nein", "") == antwortJa {
+		if a.frage("Dein Teams ist wieder online.\n\nArbeitszeit beginnen?", "Ja, beginnen", "Nein", "") == antwortJa {
 			a.stempeln("kommen")
 		}
 	}

@@ -1,7 +1,7 @@
 # Zeiterfassung – PC-Programm (Windows)
 
 Kleines Programm im Infobereich (neben der Uhr). Es **misst nichts**: Es fragt beim Windows-Start
-„Arbeitszeit starten?“, erinnert an Pause (vor 6 Std. am Stück), Feierabend (Schichtende laut Dienstplan,
+„Arbeitszeit beginnen?“, erinnert an Pause (vor 6 Std. am Stück), Feierabend (Schichtende laut Dienstplan,
 sonst Tagessoll, sonst Ende der Kernzeit) und die Höchstarbeitszeit – gebucht wird nur, was man anklickt.
 
 - **Einrichten:** Im Intranet unter „Meine Zeiten → PC-Programm“ herunterladen, „Gerät verbinden“, den
@@ -19,8 +19,8 @@ sonst Tagessoll, sonst Ende der Kernzeit) und die Höchstarbeitszeit – gebucht
 - **Gehen in …** (Rechtsklick): Gehen in 5/10/15/20/30/45/60 Min. vormerken – der Plan liegt im Intranet, gebucht wird
   dort zur gewählten Zeit, auch wenn der Rechner dann gesperrt oder aus ist (später entdeckt: zur geplanten Zeit
   nachgetragen). Bis dahin steht „Gehen um … geplant“ im Menü (mit „aufheben“, auch unter „Meine Zeiten“), die
-  Feierabend-Erinnerung schweigt. Kommen/Gehen von Hand hebt den Plan auf.
-- **Startfrage:** „Ja, Kommen …“ fragt nach dem Beginn – jetzt oder vor 1–15 Minuten (nie vor das letzte Gehen).
+  Feierabend-Erinnerung schweigt. Beginnen/Gehen von Hand hebt den Plan auf.
+- **Startfrage:** „Ja, beginnen …“ (ebenso Menü „Beginnen …“) fragt nach dem Beginn – jetzt oder vor 1–15 Minuten (nie vor das letzte Gehen).
 - **Pause:** Fenster mit 15/30/45/60 Min. und – bei gekoppeltem Teams – Statusnachricht. Nach der gewählten Dauer
   fragt das Programm nur „Pause beenden?“; ohne Antwort bleibt es Pause (nichts wird automatisch gebucht).
   Das Pausenende (auch aus Statusvorlagen) und der Ablauf einer Statusvorlage mit Rückfrage liegen im Intranet und
@@ -30,6 +30,11 @@ sonst Tagessoll, sonst Ende der Kernzeit) und die Höchstarbeitszeit – gebucht
   9 Std.) und Feierabend. Der Mouseover zeigt nur 63 Zeichen: Summe, nächste Pause, Feierabend.
   Woche (Saldo Mo bis gestern): Ein Vorsprung verschiebt „Feierabend ab …“ nach vorn (auch die Erinnerung). Fehlt
   noch Zeit, steht darunter „Wochensoll ab …“ – nicht, wenn man dafür über 10 Std. am Tag käme.
+- **Feierabend-Erinnerung:** zeigt „Tagessoll: noch … → ab …“ (ohne Vorsprung gerechnet) und „Woche bis heute:
+  noch … → ab …“ bzw. den Vorsprung. „Später …“ fragt, wann sie sich wieder meldet: wenn das Wochensoll voll ist
+  oder bei insgesamt 8:30/9/9:30/10 Std. heute, jeweils mit Uhrzeit (Abbrechen = in 30 Min.).
+- **Aufwachen aus dem Ruhezustand:** Sieht die Sperrprüfung den Sperrbildschirm vor dem Minutentakt, beginnt die
+  Abwesenheit trotzdem beim letzten Lebenszeichen – sonst blieb morgens die Startfrage aus (bis 1.16).
 - **Pausenpflicht (6 Std. am Stück):** Warnung 15 Min. vorher, erneut 5 Min. vorher; reagiert niemand, trägt das
   Programm die Pause an der Grenze selbst ein und meldet das (nur „OK“). Beendet wird sie nur per Klick.
 - **Immer nur ein Fenster:** Weitere Meldungen warten, bis das offene Fenster beantwortet ist; Menüpunkte melden

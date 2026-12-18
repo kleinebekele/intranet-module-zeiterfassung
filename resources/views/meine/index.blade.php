@@ -58,7 +58,7 @@
                         <div class="rounded-xl border border-gray-200 bg-white p-4">
                             <div class="flex flex-wrap items-baseline justify-between gap-2">
                                 <div class="text-xs uppercase tracking-wide text-gray-400">PC-Programm</div>
-                                <span class="text-xs text-gray-400">fragt beim Start „Arbeitszeit starten?“ und erinnert an Pause und Feierabend – gebucht wird nur, was du anklickst</span>
+                                <span class="text-xs text-gray-400">fragt beim Start „Arbeitszeit beginnen?“ und erinnert an Pause und Feierabend – gebucht wird nur, was du anklickst</span>
                             </div>
                             @if (session('zeit_geraet'))
                                 @php $neu = session('zeit_geraet'); @endphp
@@ -122,7 +122,7 @@
                         </div>
                         @if ($teamsGekoppelt)
                             <p class="mt-1 text-sm text-gray-700">
-                                Gekoppelt{{ $teamsKonto ? ' mit '.$teamsKonto : '' }}: <strong>Gehen</strong> stellt Teams auf „Offline“, <strong>Pause</strong> auf „Bin gleich zurück“, <strong>Kommen</strong> bzw. Pause beenden wieder auf „Verfügbar“.
+                                Gekoppelt{{ $teamsKonto ? ' mit '.$teamsKonto : '' }}: <strong>Gehen</strong> stellt Teams auf „Offline“, <strong>Pause</strong> auf „Bin gleich zurück“, <strong>Beginnen</strong> bzw. Pause beenden wieder auf „Verfügbar“.
                                 Stellst du Teams selbst auf „Als offline anzeigen“ bzw. wieder auf verfügbar, fragt das PC-Programm, ob die Arbeitszeit enden bzw. beginnen soll.
                             </p>
                             @if ($teamsFehler)
@@ -166,7 +166,7 @@
                             </div>
                         @else
                             <p class="mt-1 text-sm text-gray-700">
-                                Auf Wunsch stellt Gehen dein Teams auf „Offline“ und Kommen wieder auf „Verfügbar“ – und das PC-Programm fragt nach,
+                                Auf Wunsch stellt Gehen dein Teams auf „Offline“ und Beginnen wieder auf „Verfügbar“ – und das PC-Programm fragt nach,
                                 wenn du Teams selbst umstellst. Dazu einmal mit deinem Microsoft-Konto zustimmen (Berechtigung: eigenen Status lesen und setzen).
                             </p>
                             <a href="{{ route('module.zeiterfassung.meine.teams') }}" class="mt-2 inline-flex rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50">Teams koppeln</a>

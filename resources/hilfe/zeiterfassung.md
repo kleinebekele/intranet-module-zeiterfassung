@@ -9,7 +9,7 @@ Hier erfasst du deine Arbeitszeit: am Terminal mit Chip oder Code, im Homeoffice
 
 ## Stempeln
 
-Am Terminal den Chip auflegen oder den persönlichen Code eintippen, dann **Kommen**, **Pause**,
+Am Terminal den Chip auflegen oder den persönlichen Code eintippen, dann **Beginnen**, **Pause**,
 **Pause beenden** oder **Gehen** wählen. Den Code erzeugst du unter „Meine Zeiten" oder im Profil – er
 wird nur einmal angezeigt.
 

@@ -44,7 +44,7 @@ Persönliche Codes werden immer zufällig erzeugt (mindestens 6 Ziffern; ältere
 ## PC-Programm
 
 Unter „Meine Zeiten“ verbindet man ein Gerät (PC/Mac) und bekommt einmalig Adresse + Schlüssel für das Programm.
-Das Programm misst nichts: Es fragt beim Start „Arbeitszeit starten?“, erinnert anhand von Kernzeit, Dienstplan und
+Das Programm misst nichts: Es fragt beim Start „Arbeitszeit beginnen?“, erinnert anhand von Kernzeit, Dienstplan und
 Arbeitszeitgesetz an Pause und Feierabend und bucht nur, was man anklickt. War man weg vom Rechner (gesperrt,
 Ruhezustand, aus), fragt es beim Zurückkommen: ab 15 Min. „War das eine Pause?“, ab 2 Std. „Arbeitsende um …?“ –
 die Zeiten stammen aus dem lokalen Protokoll des Programms. Bestätigt gilt das sofort; eine andere Endzeit nur mit
@@ -64,14 +64,14 @@ Voraussetzung: Rolle `zeit-homeoffice` (Stempeln im Intranet) bzw. Verwaltung. S
 **Vormerkungen** (`zeit_vormerkungen`, eine Zeile je Person): geplantes Pausenende, geplantes Gehen und Ablauf einer
 Statusvorlage mit Rückfrage liegen auf dem Server – sie überstehen Neustarts des Programms und gelten auf allen Geräten.
 Geplantes Gehen bucht der Server: beim Status-Abruf oder spätestens per Task `Zeiterfassung/GeplantesGehen` (jede
-Minute), auch bei ausgeschaltetem PC; mehr als 2 Min. verspätet wird es zur geplanten Zeit nachgetragen. Kommen/Gehen
+Minute), auch bei ausgeschaltetem PC; mehr als 2 Min. verspätet wird es zur geplanten Zeit nachgetragen. Beginnen/Gehen
 leert alle Vormerkungen, „Pause beenden“ das Pausenende. „Meine Zeiten“ zeigt sie in der Statuskachel (Gehen mit „aufheben“).
 
 ## Teams-Status (nur mit Microsoft-Anmeldung)
 
 Freiwillig je Person unter „Meine Zeiten → Teams koppeln“: Die Person stimmt mit ihrem Microsoft-Konto der delegierten
 Berechtigung `Presence.ReadWrite` zu (nur der eigene Status). Danach stellt **Gehen** Teams auf „Offline“
-(`setUserPreferredPresence`), **Pause** auf „Bin gleich zurück“, **Kommen** bzw. Pause beenden zurück auf den automatischen
+(`setUserPreferredPresence`), **Pause** auf „Bin gleich zurück“, **Beginnen** bzw. Pause beenden zurück auf den automatischen
 Status (`clearUserPreferredPresence`). Im PC-Programm lässt sich zur Pause eine Teams-Statusnachricht mitgeben
 (`setStatusMessage`); sie bleibt wie „Bin gleich zurück“ bis zum Pausenende stehen und wird dann entfernt – egal ob am
 Terminal, im Intranet oder im PC-Programm gebucht. Stellt die Person Teams selbst auf „Als offline anzeigen“ bzw. wieder

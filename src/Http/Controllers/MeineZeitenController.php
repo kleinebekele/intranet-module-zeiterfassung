@@ -96,7 +96,7 @@ class MeineZeitenController
         Korrektur::audit('zeiterfassung.ausweis', 'Teams-Status gekoppelt', $user);
 
         return redirect()->route('module.zeiterfassung.meine.index')
-            ->with('status', 'Teams ist gekoppelt: Gehen stellt Teams auf offline, Kommen wieder auf verfügbar.');
+            ->with('status', 'Teams ist gekoppelt: Gehen stellt Teams auf offline, Beginnen wieder auf verfügbar.');
     }
 
     /** Statusvorlage anlegen oder ändern (eigene). */

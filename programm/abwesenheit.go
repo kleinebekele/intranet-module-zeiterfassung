@@ -84,7 +84,14 @@ func (a *App) sperreBeobachten() {
 		_, abwesend := a.abwesendSeit()
 		switch zu := gesperrt(); {
 		case zu && !abwesend:
-			a.merkeAbwesend(time.Now())
+			// Gerade aus dem Ruhezustand aufgewacht (Sperrbildschirm), bevor der Minutentakt lief:
+			// Die Abwesenheit begann mit dem letzten Lebenszeichen, nicht jetzt – sonst gilt die
+			// Nacht als kurze Unterbrechung und die Startfrage bleibt aus.
+			seit := time.Now()
+			if beat, ok := letztesLebenszeichen(); ok && seit.Sub(beat) >= 2*time.Minute {
+				seit = beat
+			}
+			a.merkeAbwesend(seit)
 		case !zu && abwesend:
 			seit, _ := a.abwesendSeit()
 			a.vergissAbwesend()

@@ -20,7 +20,7 @@ use RuntimeException;
 class Stempeluhr
 {
     public const AKTIONEN = [
-        'kommen' => 'Kommen',
+        'kommen' => 'Beginnen',
         'pause' => 'Pause',
         'weiter' => 'Pause beenden',
         'gehen' => 'Gehen',

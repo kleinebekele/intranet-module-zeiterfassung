@@ -217,13 +217,12 @@ func (a *App) wochensoll(s *Status, jetzt time.Time) string {
 // „ab 16:49 Uhr" (eingestempelt, samt noch fälliger Pflichtpausen) bzw. „in 2:10 Std. Arbeit".
 func (a *App) bisZiel(s *Status, jetzt time.Time, ziel int, erreicht string) string {
 	heute := a.heuteBisher(s, jetzt)
+	if um, ok := a.zielZeit(s, jetzt, ziel); ok {
+		return "ab " + um.Format("15:04") + " Uhr"
+	}
 	switch {
 	case heute >= ziel:
 		return erreicht
-	case s.Zustand == "da":
-		rest := ziel - heute
-		block := s.BlockMinuten + int(jetzt.Sub(a.geholtAm).Minutes())
-		return "ab " + jetzt.Add(time.Duration(rest+nochPflichtpause(s, ziel, rest, block))*time.Minute).Format("15:04") + " Uhr"
 	default:
 		return "in " + dauer(ziel-heute) + " Std. Arbeit"
 	}

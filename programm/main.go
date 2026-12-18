@@ -106,7 +106,7 @@ func (a *App) bereit() {
 	a.mStatus.Disable()
 	a.tagesMenueAnlegen()
 	systray.AddSeparator()
-	a.mKommen = systray.AddMenuItem("Kommen", "Arbeitszeit starten")
+	a.mKommen = systray.AddMenuItem("Beginnen …", "Arbeitszeit beginnen")
 	a.mPause = systray.AddMenuItem("Pause", "Pause beginnen")
 	a.mWeiter = systray.AddMenuItem("Pause beenden", "Weiter arbeiten")
 	a.mGehen = systray.AddMenuItem("Gehen", "Arbeitszeit beenden")
@@ -128,7 +128,7 @@ func (a *App) klicks() {
 	for {
 		select {
 		case <-a.mKommen.ClickedCh:
-			go a.ausMenue(func() { a.stempeln("kommen") })
+			go a.ausMenue(a.beginnenAusMenue)
 		case <-a.mPause.ClickedCh:
 			go a.ausMenue(a.pauseStarten)
 		case <-a.mWeiter.ClickedCh:
@@ -427,8 +427,8 @@ func (a *App) erinnern() {
 		default:
 			if grund := feierabendGrund(s, heuteMin, jetzt); grund != "" && gehenGeplantIn(s).IsZero() && a.faellig("feierabend") {
 				// Die Erinnerung kommt nach „Später" erneut – dann soll der aktuelle Stand drinstehen.
-				grund = "Du hast heute " + dauer(heuteMin) + " Std. gearbeitet.\n" + grund
-				go a.erinnerungFolge("feierabend", grund+"\n\nFeierabend? Gehen buchen?", "Gehen", 30*time.Minute, "gehen")
+				stand, ziele := a.sollStand(s, jetzt)
+				go a.feierabendFolge(feierabendText(heuteMin, grund, stand), ziele)
 			}
 		}
 	}
@@ -495,7 +495,7 @@ func (a *App) frageStart() {
 	if s := a.aktuell(); s != nil {
 		vorname = strings.Fields(s.Person + " ")[0]
 	}
-	switch a.frage("Hallo "+vorname+"!\n\nArbeitszeit starten?", "Ja, Kommen …", "Später", "Heute nicht") {
+	switch a.frage("Hallo "+vorname+"!\n\nArbeitszeit beginnen?", "Ja, beginnen …", "Später", "Heute nicht") {
 	case antwortJa:
 		vor, ok := a.beginnWaehlen()
 		if a.abgebrochen() {
@@ -532,7 +532,7 @@ func (a *App) beginnWaehlen() (vor int, ok bool) {
 		punkte = append(punkte, fmt.Sprintf("Vor %d %s (%s Uhr)", m, einheit, jetzt.Add(-time.Duration(m)*time.Minute).Format("15:04")))
 	}
 	wahl, err := zenity.List("Wann hast du angefangen?", punkte, zenity.Title(titel), fensterSymbol(), a.kontext(),
-		zenity.DefaultItems(punkte[0]), zenity.OKLabel("Kommen"), zenity.CancelLabel("Abbrechen"))
+		zenity.DefaultItems(punkte[0]), zenity.OKLabel("Beginnen"), zenity.CancelLabel("Abbrechen"))
 	if err != nil {
 		return 0, false
 	}
@@ -542,6 +542,16 @@ func (a *App) beginnWaehlen() (vor int, ok bool) {
 		}
 	}
 	return 0, true
+}
+
+// Menü „Beginnen …": dieselbe Frage nach dem Beginn wie beim Start.
+func (a *App) beginnenAusMenue() {
+	vor, ok := a.beginnWaehlen()
+	if !ok || a.abgebrochen() {
+		return
+	}
+	a.startOffen.Store(false)
+	a.stempeln("kommen", url.Values{"vor": {strconv.Itoa(vor)}})
 }
 
 func (a *App) erinnerungFolge(schluessel, text, ja string, ruhe time.Duration, aktion string) {

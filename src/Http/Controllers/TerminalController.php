@@ -111,7 +111,7 @@ class TerminalController
         $zeit = ($data['aktion'] === 'kommen' || $data['aktion'] === 'weiter' ? $buchung->beginn : $buchung->ende)->format('H:i');
         $vorname = strtok($person->name, ' ');
         $text = match ($data['aktion']) {
-            'kommen' => (now()->hour < 11 ? 'Guten Morgen' : 'Hallo').", {$vorname}! Gekommen um {$zeit}.",
+            'kommen' => (now()->hour < 11 ? 'Guten Morgen' : 'Hallo').", {$vorname}! Beginn um {$zeit} Uhr.",
             'pause' => "Gute Pause, {$vorname}! Pause ab {$zeit}.",
             'weiter' => "Weiter geht's, {$vorname}! Pause beendet um {$zeit}.",
             default => "Tschüss, {$vorname}! Gegangen um {$zeit}.",
